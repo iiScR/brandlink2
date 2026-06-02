@@ -14,6 +14,7 @@ import Process from './components/Process'
 import Testimonials from './components/Testimonials'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import AmbientBackground from './components/AmbientBackground'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -34,16 +35,16 @@ function App() {
   const footerRef = useRef(null)
 
   const isDark = useScrollBackground(bgRef, [
-    { ref: heroRef, color: '#FFFFFF' },
-    { ref: trustRef, color: '#F5F5F7' },
-    { ref: scrollRevealRef, color: '#0A0A0A', dark: true },
-    { ref: servicesRef, color: '#FFFFFF' },
-    { ref: statsRef, color: '#F5F5F7' },
-    { ref: showcaseRef, color: '#0A0A0A', dark: true },
-    { ref: processRef, color: '#0A0A0A', dark: true },
-    { ref: testimonialsRef, color: '#F5F5F7' },
-    { ref: contactRef, color: '#FFFFFF' },
-    { ref: footerRef, color: '#FFFFFF' },
+    { ref: heroRef, color: 'rgba(255,255,255,0.02)' },
+    { ref: trustRef, color: 'rgba(245,245,247,0.03)' },
+    { ref: scrollRevealRef, color: 'rgba(10,10,15,0.35)', dark: true },
+    { ref: servicesRef, color: 'rgba(255,255,255,0.02)' },
+    { ref: statsRef, color: 'rgba(245,245,247,0.03)' },
+    { ref: showcaseRef, color: 'rgba(10,10,15,0.35)', dark: true },
+    { ref: processRef, color: 'rgba(10,10,15,0.35)', dark: true },
+    { ref: testimonialsRef, color: 'rgba(245,245,247,0.03)' },
+    { ref: contactRef, color: 'rgba(255,255,255,0.02)' },
+    { ref: footerRef, color: 'rgba(255,255,255,0.02)' },
   ])
 
   useEffect(() => {
@@ -70,8 +71,11 @@ function App() {
 
   return (
     <div className="relative">
-      {/* Fixed background layer */}
-      <div ref={bgRef} className="fixed inset-0 -z-10" style={{ backgroundColor: '#FFFFFF' }} />
+      {/* Ambient blurred-blob background */}
+      <AmbientBackground />
+
+      {/* Fixed background tint layer */}
+      <div ref={bgRef} className="fixed inset-0 -z-10" style={{ backgroundColor: 'transparent' }} />
 
       {/* Preloader */}
       {isLoading && <Preloader onComplete={() => setIsLoading(false)} />}
